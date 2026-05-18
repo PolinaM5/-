@@ -16,7 +16,7 @@ bool isOperator(char c) {
 }
 
 bool isOperand(char c) {
-    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+    return (c >= '0' && c <= '9');
 }
 
 
@@ -56,6 +56,12 @@ std::vector<std::string> toPostfix(const std::string& infix) {
             }
             operators.push(c);
         }
+	else
+	{
+		output.clear();
+		output.push_back("Введен неверный операнд");
+		return output;
+	}
     }
     
     while (!operators.empty()) {
@@ -67,6 +73,11 @@ std::vector<std::string> toPostfix(const std::string& infix) {
 }
 
 double calculate(const std::vector<std::string>& postfix) {
+    if (!postfix.empty() && postfix[0] == "Введен неверный оператор") {
+        std::cout << "Ошибка: Введен неверный операнд (буквы или другие символы)!" << std::endl;
+        return 0;
+    }
+    
     std::stack<double> st;
     
     for (const auto& token : postfix) {
